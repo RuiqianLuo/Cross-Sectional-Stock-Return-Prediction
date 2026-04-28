@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 
 from src.pipeline import normality_summary, run_research_pipeline
+from src.reporting import save_report_artifacts
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -20,6 +21,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=10,
         help="Number of top features to display for LASSO and boosted trees.",
+    )
+    parser.add_argument(
+        "--save-reports",
+        action="store_true",
+        help="Save result tables and figures to the reports directory.",
     )
     return parser
 
@@ -45,6 +51,12 @@ def main() -> None:
 
     print("\nTop feature comparison")
     print(top_features.to_string(index=False))
+
+    if args.save_reports:
+        saved_paths = save_report_artifacts(results, normality, top_n=args.top_n)
+        print("\nSaved report artifacts")
+        for name, path in saved_paths.items():
+            print(f"- {name}: {path}")
 
 
 if __name__ == "__main__":

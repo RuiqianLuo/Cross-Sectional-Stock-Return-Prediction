@@ -18,7 +18,7 @@ The project keeps the original submission intact while providing a cleaner portf
 - `tests/`
   - focused unit tests for split, evaluation, and preprocessing logic
 - `reports/`
-  - place for future writeups, figures, and summaries
+  - saved result tables and figures for quick review
 - `data/`
   - repository-local input datasets
 
@@ -55,6 +55,12 @@ Run the command-line portfolio pipeline:
 python -m src.run_portfolio_pipeline
 ```
 
+Save report tables and figures:
+
+```bash
+python -m src.run_portfolio_pipeline --save-reports
+```
+
 Open the notebook interface:
 
 ```bash
@@ -70,6 +76,8 @@ python -m src.run_portfolio_pipeline --split-month 2017-11-30 --top-n 10
 ## Expected Runtime
 
 The full pipeline performs three grid searches with 5-fold cross-validation. On the current dataset and environment, the command-line run took roughly 10 to 15 minutes. The notebook executes the same pipeline and should be expected to take a similar amount of time when run from top to bottom.
+
+For faster review, run `python -m src.run_portfolio_pipeline --save-reports` once. The portfolio notebook can then load the saved tables from `reports/` instead of recomputing the full model suite during every read-through.
 
 ## Notes
 

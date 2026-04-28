@@ -1,0 +1,11 @@
+metric,value
+stock_rows,3600
+stock_columns,52
+risk_free_rows,1181
+risk_free_columns,2
+train_rows,2880
+test_rows,720
+month_start,2009-12-01
+month_end,2019-11-01
+normal_ticker_count,20
+normal_tickers,"AAPL, AMGN, BA, CAT, CRM, CSCO, CVX, DIS, GS, INTC, JNJ, MCD, MRK, MSFT, PG, TRV, UNH, VZ, WBA, WMT"

@@ -1,0 +1,5 @@
+model,best_params
+OLS,{}
+LASSO,"{""lasso__alpha"": 0.0022229964825261957}"
+PLS,"{""pls__n_components"": 1}"
+BoostedTrees,"{""gbr__learning_rate"": 0.01, ""gbr__max_depth"": 3, ""gbr__n_estimators"": 200, ""gbr__subsample"": 1.0}"
